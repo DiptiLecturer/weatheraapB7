@@ -27,10 +27,15 @@ class MainActivity : AppCompatActivity() {
         }
 
         binding.getWeatherBtn.setOnClickListener {
+            val cityName = binding.cityInput.text.toString().trim()
+            
+            if (cityName.isEmpty()) {
+                Toast.makeText(this@MainActivity, "Please enter a city name", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-            ApiClient.api.getWeather(
-                23.803,
-                90.4125,
+            ApiClient.api.getWeatherByCity(
+                cityName,
                 apiKey,
                 "metric"
             ).enqueue(object : Callback<WeatherModel>{

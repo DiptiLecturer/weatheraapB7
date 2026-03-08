@@ -13,4 +13,11 @@ interface ApiService {
         @Query("appid") appKey: String,
         @Query("units") units: String
     ): Call<WeatherModel>
+
+    @GET("weather")
+    fun getWeatherByCity(
+        @Query("q") cityName: String,
+        @Query("appid") appKey: String,
+        @Query("units") units: String
+    ): Call<WeatherModel>
 }
